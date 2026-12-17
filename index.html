@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080808">
+  <meta name="description" content="Play Sandstorm, Lunar Collapse and Fractura in your browser. Explore AI-generated games and applications from Dreamy Designs.">
+  <title>Dreamy Code Lab — Dreamy Designs</title>
+  <link rel="icon" href="assets/mark.svg">
+  <link rel="preload" href="assets/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/site.css">
+  <script defer src="assets/games.js"></script>
+  <script defer src="assets/site.js"></script>
+</head>
+<body id="home">
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
+    <symbol id="up-right" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+    <symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M5 3.6Q5 1 7.3 2.4L21 10.7q2 1.3 0 2.6L7.3 21.6Q5 23 5 20.4Z"/></symbol>
+    <symbol id="desktop" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="13" rx="1.5"/><path d="M12 17v4m-5 0h10"/></symbol>
+    <symbol id="mobile" viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M11 18.5h2"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
+    <symbol id="expand" viewBox="0 0 24 24"><path d="M4 10V4h6m4 0h6v6M4 14v6h6m4 0h6v-6"/></symbol>
+  </svg>
+  <a class="skip" href="#games">Skip to games</a>
+  <header>
+    <div class="wrap bar">
+      <a class="brand" href="#home"><img width="47" height="28" alt="" src="assets/mark.svg">Dreamy Designs</a>
+      <button class="menu" aria-expanded="false" aria-controls="navigation" aria-label="Menu"><span></span><span></span></button>
+      <nav id="navigation" aria-label="Main">
+        <a href="#home" aria-current="location">Home</a>
+        <a href="#games">Games</a>
+        <a href="#apps">Apps</a>
+        <button class="about">About the Lab <svg><use href="#up-right"/></svg></button>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="intro">
+      <h1>Dreamy Code Lab<span>.</span></h1>
+      <p>AI-generated games and applications<br> by Dreamy Designs.</p>
+    </div>
+    <section class="feature" aria-label="Featured games" aria-roledescription="carousel">
+      <img class="cover" src="assets/images/sandstorm-cover.webp" srcset="assets/images/sandstorm-small.webp 960w, assets/images/sandstorm-cover.webp 1920w" sizes="(max-width: 700px) 100vw, 80vw" alt="" fetchpriority="high">
+      <div class="feature-content">
+        <div class="kicker"><span class="stripes" aria-hidden="true"></span>Featured game</div>
+        <div aria-live="polite" aria-atomic="true" id="slide"></div>
+        <div class="actions">
+          <a class="primary" id="launch" href="play.html?game=sandstorm"><svg><use href="#play"/></svg>Play Demo</a>
+          <button id="preview"><svg><use href="#expand"/></svg>View screenshot</button>
+        </div>
+      </div>
+      <div class="controls">
+        <span class="count" aria-hidden="true"><b id="current">01</b><span class="track"></span><span id="total"></span></span>
+        <button class="circle" id="previous" aria-label="Previous game"><svg class="left"><use href="#arrow"/></svg></button>
+        <button class="circle" id="next" aria-label="Next game"><svg><use href="#arrow"/></svg></button>
+      </div>
+    </section>
+    <section id="games" aria-labelledby="collection">
+      <div class="section-head">
+        <h2 id="collection">Game collection</h2>
+        <div class="layout" role="group" aria-label="Collection layout">
+          <button aria-label="Grid view" aria-pressed="true"><svg viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M2 2h8.5v8.5H2zm11.5 0H22v8.5h-8.5zM2 13.5h8.5V22H2zm11.5 0H22V22h-8.5z"/></svg></button>
+          <button aria-label="List view" aria-pressed="false"><svg viewBox="0 0 24 24"><path stroke-width="2.4" d="M3 5h1m5 0h12M3 12h1m5 0h12M3 19h1m5 0h12"/></svg></button>
+        </div>
+      </div>
+      <div id="cards"></div>
+      <noscript>Enable JavaScript to play these browser games.</noscript>
+    </section>
+    <section id="apps" aria-labelledby="apps-heading">
+      <div><h2 id="apps-heading">Applications</h2><p>Our first browser tools will appear here.</p></div>
+      <span class="soon">Coming soon</span>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap bar">
+      <a class="brand" href="#home"><img width="41" height="24" src="assets/mark.svg" alt="">Dreamy Code Lab</a>
+      <small>© 2026 Dreamy Designs</small>
+      <a href="#home">Back to top <svg class="up"><use href="#arrow"/></svg></a>
+    </div>
+  </footer>
+  <dialog id="viewer" aria-labelledby="caption">
+    <div class="dialog-head"><h2 id="caption"></h2><button class="circle" aria-label="Close screenshot"><svg><use href="#close"/></svg></button></div>
+    <img alt="">
+  </dialog>
+  <dialog id="info" aria-labelledby="about-title">
+    <div class="dialog-head"><h2 id="about-title">About the Lab</h2><button class="circle" aria-label="Close"><svg><use href="#close"/></svg></button></div>
+    <p>Dreamy Code Lab is where Dreamy Designs shares AI-generated games and applications you can try in your browser.</p>
+    <p>Our first three experiments explore how cities fall apart. Fly through each skyline in Sandbox mode, or race the clock in a 60-second challenge.</p>
+    <p>Open Controls on any game's start screen for keyboard, mouse and touch instructions.</p>
+  </dialog>
+</body>
+</html>

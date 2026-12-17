@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#080808">
+  <title>Play — Dreamy Code Lab</title>
+  <link rel="icon" href="assets/mark.svg">
+  <link rel="stylesheet" href="assets/site.css">
+  <script src="assets/games.js"></script>
+</head>
+<body class="player">
+  <header>
+    <a href="index.html"><svg viewBox="0 0 24 24"><path d="M21 12H3m7-7-7 7 7 7"/></svg>Dreamy Code Lab</a>
+    <strong>Game not found</strong>
+    <small>Press Esc to release the mouse</small>
+  </header>
+  <script>
+    const params = new URLSearchParams(location.search);
+    const game = games.find(entry => entry.id === params.get('game'));
+    if (game) {
+      document.title = game.title + ' — Dreamy Code Lab';
+      document.querySelector('strong').textContent = game.title + ' / Test ' + game.test;
+      if (params.get('from') === 'games') document.querySelector('a').href += '#' + game.id;
+      const frame = document.createElement('iframe');
+      frame.title = game.title;
+      frame.allowFullscreen = true;
+      frame.src = 'games/' + game.id + '/index.html';
+      document.body.append(frame);
+    }
+  </script>
+</body>
+</html>
