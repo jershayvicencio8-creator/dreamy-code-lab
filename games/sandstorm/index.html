@@ -736,10 +736,15 @@ try{let promise=document.body.requestPointerLock();if(promise)promise.catch(fall
 function fallbackHint(){if(state==='play'&&!touch&&!document.pointerLockElement){$('hint').hidden=false;$('hint').textContent='Drag to aim  ·  Click or F to fire  ·  P to pause'}}
 document.addEventListener('pointerlockerror',fallbackHint);
 let locked=false;
+// A mobile browser can lose focus while the game is still visible.
+const mobilePage = navigator.userAgentData?.mobile === true
+  || /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent)
+  || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)
+  || matchMedia('(pointer: coarse) and (hover: none)').matches;
 document.addEventListener('pointerlockchange',()=>{
 let was=locked;locked=!!document.pointerLockElement;
 if(locked){$('hint').hidden=true;if(state!=='play')document.exitPointerLock()}
-else if(was&&state==='play')pauseGame()});
+else if(was&&!mobilePage&&state==='play')pauseGame()});
 function setState(s){
 clearInput();state=s;
 for(let id of ['menu','poster','shade'])$(id).hidden=s!=='home';
@@ -788,7 +793,8 @@ if(/^Digit[123]$/.test(k))select(+k.slice(-1)-1);
 if(k==='KeyR')start()});
 window.addEventListener('keyup',e=>delete keys[e.code]);
 function loseFocus(){clearInput();pauseGame()}
-window.addEventListener('blur',loseFocus);document.addEventListener('visibilitychange',()=>{if(document.hidden)loseFocus()});
+window.addEventListener(mobilePage ? 'pagehide' : 'blur', loseFocus);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)loseFocus()});
 function turn(x,y,s){player.yaw+=x*s;player.pitch=clamp(player.pitch-y*s,-1.52,1.52)}
 function joystick(e){
 let b=$('stick').getBoundingClientRect(),x=(e.clientX-b.left-b.width/2)/(b.width*.36),y=(e.clientY-b.top-b.height/2)/(b.height*.36),d=max(1,hypot(x,y));joy=[x/d,y/d];$('nub').style.transform='translate('+joy[0]*41+'px,'+joy[1]*41+'px)'}

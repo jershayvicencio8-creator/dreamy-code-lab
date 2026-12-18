@@ -749,7 +749,12 @@ $('sound').onclick=()=>{sound=!sound;$('sound').innerHTML=icon(sound?'sound':'mu
 $('full').onclick=async()=>{try{if(document.fullscreenElement||document.webkitFullscreenElement)await(document.exitFullscreen||document.webkitExitFullscreen).call(document);else await(document.documentElement.requestFullscreen||document.documentElement.webkitRequestFullscreen).call(document.documentElement)}catch{$('full').hidden=true}};
 if(!document.documentElement.requestFullscreen&&!document.documentElement.webkitRequestFullscreen)$('full').hidden=true;
 function look(dx,dy){let s=.00245;player.yaw+=dx*s;player.pitch=clamp(player.pitch-dy*s,-1.36,1.32)}
-document.addEventListener('pointerlockchange',()=>{let was=locked;locked=!!document.pointerLockElement;if(was&&!locked&&gameState==='playing')pause()});
+// A mobile browser can lose focus while the game is still visible.
+const mobilePage = navigator.userAgentData?.mobile === true
+  || /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent)
+  || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)
+  || matchMedia('(pointer: coarse) and (hover: none)').matches;
+document.addEventListener('pointerlockchange',()=>{let was=locked;locked=!!document.pointerLockElement;if(was&&!locked&&!mobilePage&&gameState==='playing')pause()});
 document.addEventListener('pointerlockerror',fallbackHint);
 document.addEventListener('mousemove',e=>{if(gameState==='playing'&&locked)look(e.movementX,e.movementY)});
 addEventListener('keydown',e=>{
@@ -763,7 +768,8 @@ keys.add(code);if(/^Digit[123]$/.test(code))select(Number(code.at(-1))-1);
 if(code==='KeyF')fire();if(code==='KeyR')start(challenge)});
 addEventListener('keyup',e=>keys.delete(e.code));
 function loseFocus(){clearInput();if(gameState==='playing')pause()}
-addEventListener('blur',loseFocus);document.addEventListener('visibilitychange',()=>{if(document.hidden)loseFocus()});
+window.addEventListener(mobilePage ? 'pagehide' : 'blur', loseFocus);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)loseFocus()});
 function stick(e){
 let r=$('stick').getBoundingClientRect(),x=e.clientX-r.left-r.width/2,y=e.clientY-r.top-r.height/2,k=Math.max(Math.hypot(x,y),r.width*.35);
 joy.x=x/k;joy.y=y/k;$('nub').style.transform='translate('+joy.x*r.width*.31+'px,'+joy.y*r.width*.31+'px)'}

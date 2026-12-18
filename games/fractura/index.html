@@ -799,9 +799,14 @@ function lockMouse(){
  if(touch||!$('app').requestPointerLock||document.pointerLockElement)return;
  try{let p=$('app').requestPointerLock();if(p)p.catch(()=>{})}catch{}
 }
+// A mobile browser can lose focus while the game is still visible.
+const mobilePage = navigator.userAgentData?.mobile === true
+  || /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent)
+  || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)
+  || matchMedia('(pointer: coarse) and (hover: none)').matches;
 document.addEventListener('pointerlockchange',()=>{
  if(document.pointerLockElement){if(state!=='play'){unlockMouse();return}locked=true}
- else if(locked){locked=false;if(state==='play')pause()}
+ else if(locked){locked=false;if(!mobilePage&&state==='play')pause()}
 });
 function play(fresh){
  clearInputs();unlock();$('dialog').hidden=$('splash').hidden=true;$('pause').hidden=$('hud').hidden=false;
@@ -896,8 +901,9 @@ window.addEventListener('keydown',e=>{
  if(/^Digit[123]$/.test(k))select(+k[5]-1)
 });
 window.addEventListener('keyup',e=>{keys[e.code]=false});
-window.addEventListener('blur',()=>{clearInputs();pause()});
-document.addEventListener('visibilitychange',()=>{if(document.hidden){clearInputs();pause()}});
+function loseFocus(){clearInputs();pause()}
+window.addEventListener(mobilePage ? 'pagehide' : 'blur', loseFocus);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)loseFocus()});
 window.addEventListener('resize',resize);
 function frame(now){
  if(state==='play'){
