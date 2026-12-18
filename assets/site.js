@@ -1,10 +1,15 @@
 const $ = selector => document.querySelector(selector);
 const icon = name => `<svg aria-hidden="true"><use href="#${name}"/></svg>`;
 const imagePath = (game, kind) => `assets/images/${game.id}-${kind}.webp`;
-const demo = game => `play.html?game=${game.id}`;
+function demo(game, fromCollection = false) {
+  if (directPlay) return gamePath(game);
+  return `play.html?game=${game.id}${fromCollection ? '&from=games' : ''}`;
+}
 const number = value => String(value).padStart(2, '0');
 const cards = $('#cards');
 const viewer = $('#viewer');
+const savedView = directPlay && history.state?.catalog;
+$('#return-tip').hidden = !directPlay;
 let current = 0;
 
 function screenshot(game) {
@@ -28,7 +33,7 @@ function feature(index) {
   $('.track').style.setProperty('--position', (100 * (current+1) / games.length) + '%');
 }
 $('#total').textContent = number(games.length);
-feature(0);
+feature(Math.max(0, games.findIndex(game => game.id === savedView?.featured)));
 $('#next').onclick = () => feature(current + 1);
 $('#previous').onclick = () => feature(current - 1);
 $('#preview').onclick = () => screenshot(games[current]);
@@ -62,16 +67,27 @@ for (const game of games) {
     </div>
     <div class="card-bottom">
       <div class="devices">${icon('desktop')}Desktop ${icon('mobile')}Mobile</div>
-      <a class="demo" href="${demo(game)}&amp;from=games" aria-label="Play Demo — ${game.title}">${icon('play')}Play Demo</a>
+      <a class="demo" href="${demo(game, true)}" aria-label="Play Demo — ${game.title}">${icon('play')}Play Demo</a>
     </div>`;
   card.querySelector('.photo').onclick = () => screenshot(game);
   cards.append(card);
 }
 const toggles = document.querySelectorAll('.layout button');
-toggles.forEach((button, index) => button.onclick = () => {
-  cards.classList.toggle('list', index === 1);
-  toggles.forEach(toggle => toggle.setAttribute('aria-pressed', toggle === button));
-});
+function setLayout(list) {
+  cards.classList.toggle('list', list);
+  toggles.forEach((toggle, i) => toggle.setAttribute('aria-pressed', (i === 1) === list));
+}
+toggles.forEach((button, index) => button.onclick = () => setLayout(index === 1));
+if (savedView?.list) setLayout(true);
+
+if (directPlay) {
+  // Keep native links and scroll restoration. Back may reload the catalog from scratch.
+  document.addEventListener('click', event => {
+    if (!event.target.closest('#launch, .demo')) return;
+    const catalog = { featured: games[current].id, list: cards.classList.contains('list') };
+    history.replaceState({ ...history.state, catalog }, '');
+  });
+}
 
 const menu = $('.menu');
 function setMenu(open) {

@@ -1,6 +1,6 @@
 # Dreamy Code Lab
 
-A browser game and application showcase by Dreamy Designs, version 1.0.
+A browser game and application showcase by Dreamy Designs, version 1.1.
 
 ## Games
 
@@ -10,7 +10,9 @@ A browser game and application showcase by Dreamy Designs, version 1.0.
 | [Lunar Collapse](play.html?game=lunar-collapse) | 02 | Sandbox and 60-second challenge |
 | [Fractura](play.html?game=fractura) | 01 | Sandbox and 60-second challenge |
 
-Each demo runs in a separate frame. Open Controls on the game's title screen for keyboard, mouse and touch input. Use the arrow beside Dreamy Code Lab to return. On desktop, press Escape to leave fullscreen or release the pointer first.
+On phones and tablets, Play Demo opens the original game directly in the same tab. Use your browser's Back button to return to the catalog. Older player links also open the standalone game on mobile.
+
+On desktop, use the arrow beside Dreamy Code Lab in the player to return. Press Escape to leave fullscreen or release the pointer first. Open Controls on the game's title screen for keyboard, mouse and touch instructions.
 
 ## Local preview
 

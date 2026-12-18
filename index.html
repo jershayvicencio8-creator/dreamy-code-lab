@@ -8,9 +8,9 @@
   <title>Dreamy Code Lab — Dreamy Designs</title>
   <link rel="icon" href="assets/mark.svg">
   <link rel="preload" href="assets/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/site.css">
-  <script defer src="assets/games.js"></script>
-  <script defer src="assets/site.js"></script>
+  <link rel="stylesheet" href="assets/site.css?v=1.1">
+  <script defer src="assets/games.js?v=1.1"></script>
+  <script defer src="assets/site.js?v=1.1"></script>
 </head>
 <body id="home">
   <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -49,6 +49,7 @@
           <a class="primary" id="launch" href="play.html?game=sandstorm"><svg><use href="#play"/></svg>Play Demo</a>
           <button id="preview"><svg><use href="#expand"/></svg>View screenshot</button>
         </div>
+        <p id="return-tip" hidden>Use your browser’s Back button to return.</p>
       </div>
       <div class="controls">
         <span class="count" aria-hidden="true"><b id="current">01</b><span class="track"></span><span id="total"></span></span>

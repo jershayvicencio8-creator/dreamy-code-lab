@@ -68,6 +68,7 @@ p { font: 400 16px/1.55 Arial, sans-serif; color: var(--gray) }
 .primary svg, .demo svg { width: 17px }
 .primary:hover { background: #ce1420 }
 #preview { height: 46px }
+#return-tip { margin-top: 12px; color: #c8c8cb; font-size: 13px }
 #preview:hover,.about:hover,footer a:hover { color: #ff656b }
 .controls { position: absolute; right: 3.2%; bottom: 6%; gap: 12px }
 .count { margin-right: 5px; font-size: 14px; font-variant-numeric: tabular-nums; font-weight: 500; color: #eee; text-shadow: 0 1px 3px #000 }

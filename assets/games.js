@@ -16,3 +16,11 @@ const games = [
     alt: 'A glowing glove over a neon street lined with glass towers at sunset.'
   }
 ];
+
+// iPadOS can identify as a Mac. Window width alone also matches narrow desktops.
+const directPlay = navigator.userAgentData?.mobile === true
+  || /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent)
+  || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)
+  || matchMedia('(pointer: coarse) and (hover: none)').matches;
+
+const gamePath = game => `games/${game.id}/index.html`;

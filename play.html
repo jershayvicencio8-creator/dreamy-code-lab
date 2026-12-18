@@ -7,7 +7,7 @@
   <title>Play — Dreamy Code Lab</title>
   <link rel="icon" href="assets/mark.svg">
   <link rel="stylesheet" href="assets/site.css">
-  <script src="assets/games.js"></script>
+  <script src="assets/games.js?v=1.1"></script>
 </head>
 <body class="player">
   <header>
@@ -18,14 +18,17 @@
   <script>
     const params = new URLSearchParams(location.search);
     const game = games.find(entry => entry.id === params.get('game'));
-    if (game) {
+    if (game && directPlay) {
+      // Older shared player links must not trap Back in a redirect loop.
+      location.replace(gamePath(game));
+    } else if (game) {
       document.title = game.title + ' — Dreamy Code Lab';
       document.querySelector('strong').textContent = game.title + ' / Test ' + game.test;
       if (params.get('from') === 'games') document.querySelector('a').href += '#' + game.id;
       const frame = document.createElement('iframe');
       frame.title = game.title;
       frame.allowFullscreen = true;
-      frame.src = 'games/' + game.id + '/index.html';
+      frame.src = gamePath(game);
       document.body.append(frame);
     }
   </script>
