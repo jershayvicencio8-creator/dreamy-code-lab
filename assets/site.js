@@ -61,7 +61,7 @@ for (const game of games) {
       <span>${icon('expand')}</span>
     </button>
     <div class="details">
-      <div class="meta"><span>Test ${game.test}</span>${game.genre}</div>
+      <div class="meta"><span>${game.category}</span>${game.genre}</div>
       <h3>${game.title}</h3>
       <p>${game.description}</p>
     </div>

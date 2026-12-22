@@ -7,7 +7,7 @@
   <title>Play — Dreamy Code Lab</title>
   <link rel="icon" href="assets/mark.svg">
   <link rel="stylesheet" href="assets/site.css">
-  <script src="assets/games.js?v=1.1"></script>
+  <script src="assets/games.js?v=1.2.1"></script>
 </head>
 <body class="player">
   <header>
@@ -23,7 +23,8 @@
       location.replace(gamePath(game));
     } else if (game) {
       document.title = game.title + ' — Dreamy Code Lab';
-      document.querySelector('strong').textContent = game.title + ' / Test ' + game.test;
+      document.querySelector('strong').textContent = game.title + ' / ' + game.category;
+      if (game.id === 'frostline') document.querySelector('small').textContent = 'Press Esc to pause or resume';
       if (params.get('from') === 'games') document.querySelector('a').href += '#' + game.id;
       const frame = document.createElement('iframe');
       frame.title = game.title;

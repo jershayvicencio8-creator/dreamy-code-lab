@@ -1,22 +1,23 @@
 # Dreamy Code Lab
 
-A browser game and application showcase by Dreamy Designs, version 1.1.
+A browser game and application showcase by Dreamy Designs, version 1.2.1.
 
 ## Games
 
-| Demo | Test | Modes |
+| Demo | Category | Modes |
 | --- | --- | --- |
-| [Sandstorm](play.html?game=sandstorm) | 03 | Sandbox and 60-second challenge |
-| [Lunar Collapse](play.html?game=lunar-collapse) | 02 | Sandbox and 60-second challenge |
-| [Fractura](play.html?game=fractura) | 01 | Sandbox and 60-second challenge |
+| [Frostline](play.html?game=frostline) | 3D Snowboarding | Sports / Arcade across Sunrise Run, Glacier Park and Ember Pass |
+| [Sandstorm](play.html?game=sandstorm) | 3D Destruction | Sandbox and 60-second challenge |
+| [Lunar Collapse](play.html?game=lunar-collapse) | 3D Sci-Fi | Sandbox and 60-second challenge |
+| [Fractura](play.html?game=fractura) | 3D Action | Sandbox and 60-second challenge |
 
 On phones and tablets, Play Demo opens the original game directly in the same tab. Use your browser's Back button to return to the catalog. Older player links also open the standalone game on mobile.
 
-On desktop, use the arrow beside Dreamy Code Lab in the player to return. Press Escape to leave fullscreen or release the pointer first. Open Controls on the game's title screen for keyboard, mouse and touch instructions.
+On desktop, use the arrow beside Dreamy Code Lab in the player to return. In Frostline, press Escape to pause or resume and open Tricks for the control guide. In the other games, press Escape to leave fullscreen or release the pointer first. Open Controls on the title screen for keyboard, mouse and touch instructions.
 
 ## Local preview
 
-Open `index.html` in a browser or serve this directory with `python3 -m http.server 8000 --bind 127.0.0.1` and visit [the local site](http://127.0.0.1:8000/). No build step, package installation or backend is required. JavaScript and Canvas are required. Performance varies by GPU and browser.
+Open `index.html` in a browser or serve this directory with `python3 -m http.server 8000 --bind 127.0.0.1` and visit [the local site](http://127.0.0.1:8000/). No build step, package installation or backend is required. All games require JavaScript and Canvas. Frostline also requires WebGL. Performance varies by GPU and browser.
 
 ## Files
 
