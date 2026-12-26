@@ -12,6 +12,16 @@
 .mobile #vitals,.mobile #gun,.mobile #mission{padding:5px 7px;font-size:12px}.mobile #vitals{bottom:auto;top:calc(max(3%,env(safe-area-inset-top)) + 77px);width:135px}.mobile #mission,.mobile #vitals{left:max(2%,env(safe-area-inset-left))}.mobile #mission{top:max(3%,env(safe-area-inset-top))}.mobile #gun{top:max(3%,env(safe-area-inset-top));right:calc(4% + env(safe-area-inset-right) + 54px);bottom:auto}.mobile #count{font-size:17px}.mobile #meta{font-size:10px}.mobile #warning{top:84%;font-size:11px}.mobile #fps{top:31%}
 @media(max-height:700px){#menu{padding-block:18px}.band{margin-bottom:9px}#brand{max-width:310px}#brief{margin:0 0 12px}#settings{margin:12px 0 8px;padding:6px 0}.row{min-height:30px}#guide{line-height:1.65}#actions button{padding:10px}}
 @media(max-width:760px){#menu{background:linear-gradient(90deg,#090d09f5,#090d09aa 75%,#090d0955);padding-left:max(5vw,env(safe-area-inset-left))}#panel{width:min(90vw,360px)}.row>span:first-child{width:82px}#actions button{font-size:14px;padding-inline:7px}#prompt{font-size:12px}.mobile #mission{font-size:11px}.mobile #gun{top:calc(max(3%,env(safe-area-inset-top)) + 62px);right:3%}#stick{left:3%}#run{left:10%;bottom:calc(10% + 124px)}}
+
+html.playing,html.playing body{touch-action:none}
+#menu{touch-action:pan-y}
+#exitLab{display:block;color:#eee7d4;text-align:center;padding:14px;text-decoration:underline;font:bold 14px Arial}
+html.zoomed :is(#world,#veil,#hud,#menu,#touch){
+ transform-origin:0 0;transform:translate(var(--vx),var(--vy)) scale(var(--inv));
+ width:var(--vw);height:var(--vh);right:auto;bottom:auto
+}
+#panel{max-width:100%}
+@media(max-height:480px){#exitLab{padding:10px}#menu{padding-block:8px}#heading{font-size:26px;margin:4px 0}#stats{margin:5px 0}#stats>div{padding:3px 0}#brief{margin:4px 0}.band{margin-bottom:4px}}
 </style>
 </head>
 <body>
@@ -25,7 +35,7 @@
 <div class="row"><span>Calidad</span><select aria-label="Calidad" id="quality"><option>Auto</option><option>Baja</option><option>Alta</option></select><button id="mute">Silenciar</button></div>
 <label class="row"><span>Volumen</span><input id="volume" type="range" value="60"><output id="vol">60%</output></label></div>
 <div id="guide"></div><div id="hint"></div><button hidden id="restart" style="width:100%;margin-top:14px;font-size:13px">REINICIAR</button></div>
-<div id="confirm" hidden><p id="question"></p><div id="choices"><button class="main" id="yes">ACEPTAR</button><button id="no">CANCELAR</button></div></div></div></section>
+<div id="confirm" hidden><p id="question"></p><div id="choices"><button class="main" id="yes">ACEPTAR</button><button id="no">CANCELAR</button></div></div><a id="exitLab" hidden href="../../index.html">Volver a Dreamy Code Lab</a></div></section>
 <div id="fps" hidden></div><div id="notice" hidden></div>
 <script>
 'use strict';
@@ -677,7 +687,27 @@ function updateHUD(){
  $('veil').style.boxShadow=p.hurt?'inset 0 0 15vw rgba(167,15,3,'+p.hurt*1.8+')':'none'
 }
 let nextTraining=false,dirty=true;
+
+const rootEl=document.documentElement, vv=window.visualViewport;
+function fitGame(){
+ if(!vv)return;
+ const zoom=vv.scale>1.001;
+ rootEl.classList.toggle('zoomed',zoom);
+ if(!zoom)return;
+ for(const [name,value] of Object.entries({vx:vv.offsetLeft+'px',vy:vv.offsetTop+'px',inv:1/vv.scale,vw:vv.width*vv.scale+'px',vh:vv.height*vv.scale+'px'}))
+  rootEl.style.setProperty('--'+name,value);
+}
+vv?.addEventListener('resize',fitGame);
+vv?.addEventListener('scroll',fitGame);
+function stopGameZoom(e){
+ if(state==='play' && e.cancelable && (!e.touches || e.touches.length>1))e.preventDefault();
+}
+for(const event of ['gesturestart','gesturechange','touchstart','touchmove'])
+ document.addEventListener(event,stopGameZoom,{passive:false,capture:true});
 function menu(s){
+ rootEl.classList.remove('playing');fitGame();
+ $('exitLab').hidden=s==='start'||window.top!==window||location.protocol==='file:';
+
  state=s;clearInput();release();stopAudio();dirty=true;lastFrame=0;$('menu').hidden=false;$('hud').hidden=$('touch').hidden=$('fps').hidden=$('notice').hidden=true;
  let start=s==='start',paused=s==='pause',ended=!start&&!paused;
  $('brand').hidden=!start;$('heading').hidden=start;$('stats').hidden=!ended;$('settings').hidden=$('guide').hidden=$('hint').hidden=ended;$('restart').hidden=!paused;
@@ -688,7 +718,7 @@ function menu(s){
  cancelConfirm();$('menu').scrollTop=0;guide()
 }
 function resume(){
- state='play';clearInput();$('menu').hidden=true;$('hud').hidden=false;$('touch').hidden=!touch;$('fps').hidden=!perf;lastFrame=0;resetTiming();requestLock();unlock();ambience();updateHUD();document.activeElement?.blur()
+ rootEl.classList.add('playing');fitGame();state='play';clearInput();$('menu').hidden=true;$('hud').hidden=false;$('touch').hidden=!touch;$('fps').hidden=!perf;lastFrame=0;resetTiming();requestLock();unlock();ambience();updateHUD();document.activeElement?.blur()
 }
 function begin(training){stopAudio();clock=0;reset(training);fxTime=0;rotorAt=0;resume()}
 function pauseGame(){if(state==='play')menu('pause')}
