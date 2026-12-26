@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="es">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
@@ -22,23 +22,123 @@ html.zoomed :is(#world,#veil,#hud,#menu,#touch){
 }
 #panel{max-width:100%}
 @media(max-height:480px){#exitLab{padding:10px}#menu{padding-block:8px}#heading{font-size:26px;margin:4px 0}#stats{margin:5px 0}#stats>div{padding:3px 0}#brief{margin:4px 0}.band{margin-bottom:4px}}
+#locale{float:right;margin:-6px 0 4px 5px;width:auto;font:bold 14px Arial;padding:6px;color:#ede9d8;background:#191b16;border:1px solid #99865b;touch-action:manipulation}
+#heading,#brand{clear:both}
 </style>
 </head>
 <body>
 <canvas id="world"></canvas><div id="veil"></div>
 <div id="hud" hidden><div id="mission"><div id="meta"></div><span id="objective"></span> <span id="direction">↑</span> <span id="distance"></span><div id="place" style="font-size:12px;color:#d9c99f;margin-top:3px"></div></div><div id="vitals">+ <span id="life"></span><div id="bars"><div id="hp"></div></div><div id="energy"></div></div><div id="gun"><div id="weapon"></div><span id="count"></span></div><div id="crosshair"></div><div id="hit" hidden>×</div><div id="prompt" hidden></div><div id="warning" hidden></div></div>
-<div id="touch" hidden><div id="stick"><div id="knob"></div></div><button id="run">Correr</button><button id="fire">Fuego</button><button id="use">Usar</button><button id="reload">Cargar</button><button id="swap">Arma</button><button id="light">Luz</button><button id="pause">Ⅱ</button></div>
-<section id="menu"><div id="panel"><div class="band" id="band">SEÑAL PERDIDA</div><canvas id="brand" width="1200" height="248"></canvas><h1 id="heading" hidden></h1><p id="brief"></p><div id="stats" hidden></div>
+<div id="touch" hidden><div id="stick"><div id="knob"></div></div><button id="run" data-es="Correr" data-en="Run">Run</button><button id="fire" data-es="Fuego" data-en="Fire">Fire</button><button id="use" data-es="Usar" data-en="Use">Use</button><button id="reload" data-es="Cargar" data-en="Reload">Reload</button><button id="swap" data-es="Arma" data-en="Swap">Swap</button><button id="light" data-es="Luz" data-en="Light">Light</button><button id="pause">Ⅱ</button></div>
+<section id="menu"><div id="panel"><select id="locale" aria-label="Language / Idioma"><option value="en" lang="en">English</option><option value="es" lang="es">Español</option></select><div class="band" id="band">SEÑAL PERDIDA</div><canvas id="brand" width="1200" height="248"></canvas><h1 id="heading" hidden></h1><p id="brief"></p><div id="stats" hidden></div>
 <div id="normal"><div id="actions"><button class="main" id="start">JUGAR</button><button id="practice">PRÁCTICA</button></div><div id="settings">
-<div class="row desktop"><span>Cámara</span><button class="on" id="pad">Trackpad</button><button id="mouse">Ratón 360°</button></div>
-<label class="row"><span>Sensibilidad</span><input id="sense" type="range" min="35" max="220" value="100"><output id="percent">100%</output></label>
-<div class="row"><span>Calidad</span><select aria-label="Calidad" id="quality"><option>Auto</option><option>Baja</option><option>Alta</option></select><button id="mute">Silenciar</button></div>
-<label class="row"><span>Volumen</span><input id="volume" type="range" value="60"><output id="vol">60%</output></label></div>
-<div id="guide"></div><div id="hint"></div><button hidden id="restart" style="width:100%;margin-top:14px;font-size:13px">REINICIAR</button></div>
-<div id="confirm" hidden><p id="question"></p><div id="choices"><button class="main" id="yes">ACEPTAR</button><button id="no">CANCELAR</button></div></div><a id="exitLab" hidden href="../../index.html">Volver a Dreamy Code Lab</a></div></section>
+<div class="row desktop"><span data-es="Cámara" data-en="Camera">Camera</span><button class="on" id="pad">Trackpad</button><button id="mouse" data-es="Ratón 360°" data-en="360° Mouse">360° Mouse</button></div>
+<label class="row"><span data-es="Sensibilidad" data-en="Sensitivity">Sensitivity</span><input id="sense" type="range" min="35" max="220" value="100"><output id="percent">100%</output></label>
+<div class="row"><span data-es="Calidad" data-en="Quality">Quality</span><select aria-label="Calidad" id="quality"><option>Auto</option><option data-es="Baja" data-en="Low">Low</option><option data-es="Alta" data-en="High">High</option></select><button id="mute" data-es="Silenciar" data-en="Mute">Mute</button></div>
+<label class="row"><span data-es="Volumen" data-en="Volume">Volume</span><input id="volume" type="range" value="60"><output id="vol">60%</output></label></div>
+<div id="guide"></div><div id="hint"></div><button hidden id="restart" style="width:100%;margin-top:14px;font-size:13px" data-es="REINICIAR" data-en="RESTART">RESTART</button></div>
+<div id="confirm" hidden><p id="question"></p><div id="choices"><button class="main" id="yes" data-es="ACEPTAR" data-en="CONFIRM">CONFIRM</button><button id="no" data-es="CANCELAR" data-en="CANCEL">CANCEL</button></div></div><a id="exitLab" hidden href="../../index.html" data-es="Volver a Dreamy Code Lab" data-en="Back to Dreamy Code Lab">Back to Dreamy Code Lab</a></div></section>
 <div id="fps" hidden></div><div id="notice" hidden></div>
 <script>
 'use strict';
+let language='en';
+try{if(localStorage.getItem('deadDistrict.language')==='es')language='es'}catch{}
+const english={
+ "Pistola": "Pistol",
+ "Escopeta": "Shotgun",
+ "Bate": "Bat",
+ "Recoger pieza": "Pick up part",
+ "Equipar escopeta": "Equip shotgun",
+ "Recoger munición": "Pick up ammo",
+ "Usar botiquín": "Use medkit",
+ "Enviar SOS": "Send SOS",
+ "Te alcanzó un corredor.": "A runner caught you.",
+ "Te alcanzó un caminante.": "A walker caught you.",
+ "Te alcanzó un infectado.": "An infected caught you.",
+ "▼ Detrás": "▼ Behind you",
+ "◀ Detrás a la izquierda": "◀ Behind you on the left",
+ "Detrás a la derecha ▶": "Behind you on the right ▶",
+ "Te alcanzó una explosión.": "You were caught in a blast.",
+ "Recarga el arma": "Reload your weapon",
+ "Sin munición": "Out of ammo",
+ "Busca la escopeta en la comisaría": "Find the shotgun at the police station",
+ "Sin munición de reserva": "No spare ammo",
+ "Cargador lleno": "Magazine full",
+ "Faltan piezas de la antena": "Missing antenna parts",
+ "SOS enviado · Sobrevive 60 s": "SOS sent · Survive for 60 s",
+ "Salud completa": "Full health",
+ "Botiquín utilizado": "Medkit used",
+ "+24 balas · +8 cartuchos": "+24 rounds · +8 shells",
+ "Escopeta equipada": "Shotgun equipped",
+ "Antena lista · Ve a la torre": "Antenna ready · Go to the tower",
+ "Pieza recogida · ": "Part collected · ",
+ "Activar": "Unmute",
+ "Silenciar": "Mute",
+ "Ratón 360° no disponible · Trackpad activo": "360° mouse unavailable · Trackpad active",
+ "Trackpad activo": "Trackpad active",
+ "Palanca izquierda para moverte. Arrastra a la derecha para mirar. Toca Fuego para atacar y Usar para recoger.": "Move with the left stick. Drag on the right to look. Hold Run to sprint. Tap Fire to attack and Use to pick up items.",
+ "En práctica puedes explorar sin recibir daño.": "Explore safely in Practice mode.",
+ "Un dedo para mirar · Clic para disparar · T cámara · P rendimiento": "Swipe to look · Click to shoot · T camera · P performance",
+ "  /  PRÁCTICA": "  /  PRACTICE",
+ "Rescate en ": "Rescue in ",
+ "Piezas ": "Parts ",
+ " · Torre": " · Tower",
+ "Farmacia": "Pharmacy",
+ "Comisaría": "Police station",
+ "Gasolinera": "Gas station",
+ "Mercado": "Market",
+ " · Entrada ": " · Entrance ",
+ "norte": "north",
+ "sur": "south",
+ "  SALUD": "  HEALTH",
+ "Recargando…": "Reloading…",
+ "Usar": "Use",
+ "Revisar antena": "Check antenna",
+ "PAUSA": "PAUSED",
+ "A SALVO": "RESCUED",
+ "CAÍSTE": "YOU DIED",
+ "SEÑAL PERDIDA": "SIGNAL LOST",
+ "PRÁCTICA": "PRACTICE",
+ "Encuentra 3 piezas de antena, envía un SOS desde la torre y sobrevive 60 segundos.": "Find 3 antenna parts, send an SOS from the tower and survive for 60 seconds.",
+ "Sobrevive ": "Survive for ",
+ " segundos más.": " more seconds.",
+ " de 3 · ": " of 3 · ",
+ "Envía el SOS en la torre.": "Send the SOS at the tower.",
+ "Sigue la flecha hasta la siguiente pieza.": "Follow the arrow to the next part.",
+ "El helicóptero recibió tu señal.": "The helicopter received your signal.",
+ " Faltaban ": " Only ",
+ " s para el rescate.": " s until rescue.",
+ "SEGUIR": "RESUME",
+ "OTRA VEZ": "RETRY",
+ "JUGAR": "PLAY",
+ "Bajas": "Kills",
+ "Bajas a la cabeza": "Headshot kills",
+ "Tiempo": "Time",
+ "Piezas": "Parts",
+ "Salud": "Health",
+ "Puntos": "Score",
+ "Se perderá tu progreso. ": "Your progress will be lost. ",
+ "¿Empezar ": "Start ",
+ "una práctica": "practice",
+ "una partida normal": "a normal game",
+ " desde cero?": " from scratch?",
+ "<h1>Sin WebGL</h1><p>Activa la aceleración gráfica o abre el archivo en otro navegador compatible con WebGL.</p>": "<h1>WebGL unavailable</h1><p>Enable graphics acceleration or try a WebGL-compatible browser.</p>"
+};
+function translate(key){return language==='es'?key:(english[key]??key)}
+const locale=document.getElementById('locale');
+function localize(){
+ document.documentElement.lang=locale.value=language;
+ for(const el of document.querySelectorAll('[data-es]'))el.textContent=el.dataset[language];
+ document.getElementById('quality').setAttribute('aria-label',language==='es'?'Calidad':'Quality');
+ document.getElementById('pause').setAttribute('aria-label',language==='es'?'Pausa':'Pause');
+}
+localize();
+locale.onchange=()=>{
+ language=locale.value;
+ try{localStorage.setItem('deadDistrict.language',language)}catch{}
+ localize();volume();menu(state);locale.blur();
+};
+
 const CONFIG={
  title:'DEAD DISTRICT',
  district:'a deserted American downtown with weathered brick storefronts, dead trees and abandoned vehicles',
@@ -56,7 +156,7 @@ const skyTint=olive?[.59,.605,.50]:[.56,.60,.62],warningColor=/red/i.test(CONFIG
 const fabric=/plaid/i.test(CONFIG.infected),civilian=/civilian/i.test(CONFIG.infected);
 function logo(){let c=$('brand'),g=c.getContext('2d'),r=rng(hash(CONFIG.title));g.font='900 252px Impact, Arial Black, sans-serif';g.fillStyle='#e8e4d2';let w=g.measureText(CONFIG.title).width;g.save();g.scale(1190/w,1);g.fillText(CONFIG.title,0,221);g.restore();g.globalCompositeOperation='destination-out';for(let i=0;i<8100;i++){g.globalAlpha=r()*.88;g.fillRect(r()*1200,r()*250,r()*6+1,r()*4+1)}for(let i=0;i<80;i++)g.fillRect(r()*1200,r()*250,r()*80,1+r()*2)}
 logo();
-if(!gl){$('panel').innerHTML='<h1>Sin WebGL</h1><p>Activa la aceleración gráfica o abre el archivo en otro navegador compatible con WebGL.</p>';throw Error('WebGL no disponible')}
+if(!gl){$('panel').innerHTML=translate('<h1>Sin WebGL</h1><p>Activa la aceleración gráfica o abre el archivo en otro navegador compatible con WebGL.</p>');throw Error('WebGL no disponible')}
 // Rendering · atlas of procedural materials
 let atlas=document.createElement('canvas');atlas.width=atlas.height=2048;
 let ctx=atlas.getContext('2d'),tileCount=0;
@@ -318,7 +418,7 @@ function city(){
  for(let c of chunks)c.mesh.save();
  mesh=barrelMesh;limb([0,0,0],[0,1.05,0],.323,.323,metal,0xea3822,12);
  for(let y of [.06,.32,.74,1])limb([0,y,0],[0,y+.043,0],.34,.34,metal,0x66362a,12);
- for(let i=0;i<4;i++){origin(0,0,0,i*PI/2);panel(0,.55,-.33,.36,.23,sign('PELIGRO','#dfbe6b','#241c16'))}origin();mesh.save();upload()
+ for(let i=0;i<4;i++){origin(0,0,0,i*PI/2);panel(0,.55,-.33,.36,.23,sign('DANGER','#dfbe6b','#241c16'))}origin();mesh.save();upload()
 }
 const barrelMesh=new Mesh(),dynamic=new Mesh(262144),handMesh=new Mesh(65536);
 const beamTex=tile("#0000",0,(r,l,g)=>{let a=g.createLinearGradient(0,0,0,128);a.addColorStop(0,"#fffbd280");a.addColorStop(1,"#fffbd210");g.fillStyle=a;g.fillRect(0,0,128,128)});
@@ -420,7 +520,7 @@ function updateActors(dt){
  a.cool=max(0,a.cool-dt);a.stun=max(0,a.stun-dt*2.8);a.lunge=max(0,a.lunge-dt*3.15);
  if(!practice&&(visible||d<11&&p.speed>4)){a.interest=9;a.tx=p.x;a.tz=p.z}else a.interest=max(0,a.interest-dt);
  if(!practice&&visible&&d<nearest&&dx*sin(p.yaw)+dz*cos(p.yaw)>0){nearest=d;side=(dz*sin(p.yaw)-dx*cos(p.yaw))/max(d,.01)}
- if(!practice&&d<=1.37&&visible&&a.cool<=0&&!a.stun){a.cool=1.35;a.lunge=1;hurt(a.runner?13:17,a.runner?'Te alcanzó un corredor.':civilian?'Te alcanzó un caminante.':'Te alcanzó un infectado.');if(state!=='play')return}
+ if(!practice&&d<=1.37&&visible&&a.cool<=0&&!a.stun){a.cool=1.35;a.lunge=1;hurt(a.runner?13:17,a.runner?translate('Te alcanzó un corredor.'):civilian?translate('Te alcanzó un caminante.'):translate('Te alcanzó un infectado.'));if(state!=='play')return}
  let speed=a.runner?3:1;
  if(a.interest>0){
  if(!visible){let u=pathStep(a);dx=cellX(u)-a.x;dz=cellZ(u)-a.z;if(field[u]<0){dx=a.tx-a.x;dz=a.tz-a.z}}
@@ -437,7 +537,7 @@ function updateActors(dt){
  }
  for(let i=enemies.length-1;i>=0;i--){let a=enemies[i];if(a.dead>15||dist(a,p)>62||enemies.length>35&&(a.dead>.8||dist(a,p)>30))enemies.splice(i,1)}
  $('warning').hidden=nearest===6;
- if(nearest<6){$('warning').textContent=abs(side)<.28?'▼ Detrás':side<0?'◀ Detrás a la izquierda':'Detrás a la derecha ▶';if(elapsed>=warningAt){sound('scuff',null,side);warningAt=elapsed+(nearest<3?.58:1.34)}}else warningAt=0
+ if(nearest<6){$('warning').textContent=abs(side)<.28?translate('▼ Detrás'):side<0?translate('◀ Detrás a la izquierda'):translate('Detrás a la derecha ▶');if(elapsed>=warningAt){sound('scuff',null,side);warningAt=elapsed+(nearest<3?.58:1.34)}}else warningAt=0
 }
 // Combat
 function hurt(n,why){let p=player;if(practice||p.inv>0||state!=='play')return;p.hp=max(0,p.hp-n);p.inv=.85;p.hurt=.52;sound('hurt');if(!p.hp){cause=why;finish(false)}}
@@ -447,7 +547,7 @@ function noise(x,z,r){if(practice)return;for(let a of enemies)if(hypot(a.x-x,a.z
 function detonate(b){
  if(b.b.off)return;b.b.off=true;sound('blast',b);burst(b.x,.7,b.z,0xff9b26,52);noise(b.x,b.z,45);
  for(let a of enemies){let d=dist(a,b);if(d<6&&sight(b,a))damage(a,180*(1-d/6))}
- let d=dist(player,b);if(d<6&&sight(b,player))hurt(Math.ceil(122*(1-d/6)),'Te alcanzó una explosión.');
+ let d=dist(player,b);if(d<6&&sight(b,player))hurt(Math.ceil(122*(1-d/6)),translate('Te alcanzó una explosión.'));
  for(let t of drums)if(!t.b.off&&dist(t,b)<4.4&&sight(b,t))detonate(t)
 }
 function sphere(x,y,z,dx,dy,dz,r){let b=x*dx+y*dy+z*dz,q=b*b-x*x-y*y-z*z+r*r;return q<0||b<0?Infinity:b-sqrt(q)}
@@ -463,21 +563,21 @@ function shot(yaw,pitch,g){
  if(t<end)burst(x+dx*(t-.04),y+dy*(t-.04),z+dz*(t-.04),target?0x762516:0xb69f78,g===1?3:8)
 }
 function attack(){if(state!=='play')return;let p=player,g=p.gun;if(p.cool>0||p.reload>0)return;
- if(g!==2&&p.loaded[g]===0){note(p.reserve[g]?'Recarga el arma':'Sin munición');sound('empty');return}
+ if(g!==2&&p.loaded[g]===0){note(p.reserve[g]?translate('Recarga el arma'):translate('Sin munición'));sound('empty');return}
  p.cool=[.23,.83,.56][g];p.recoil=1;if(g!==2){p.loaded[g]--;p.flash=.065;noise(p.x,p.z,g===1?46:33)}else p.swing=.42;
  sound(['pistol','shotgun','bat'][g]);for(let i=0;i<(g===1?9:1)&&state==='play';i++)shot(p.yaw+(i?(rand()-.5)*.136:0),p.pitch+(i?(rand()-.5)*.119:0),g)
 }
-function change(g){let p=player;if(g===1&&!p.shotgun)return note('Busca la escopeta en la comisaría');if(g===p.gun)return;p.gun=g;p.reload=p.swing=p.recoil=p.flash=0}
-function reload(){let p=player,g=p.gun;if(g===2||p.reload)return;if(!p.reserve[g])return note('Sin munición de reserva');if(p.loaded[g]===caps[g])return note('Cargador lleno');p.reload=reloadTimes[g];sound('reload')}
+function change(g){let p=player;if(g===1&&!p.shotgun)return note(translate('Busca la escopeta en la comisaría'));if(g===p.gun)return;p.gun=g;p.reload=p.swing=p.recoil=p.flash=0}
+function reload(){let p=player,g=p.gun;if(g===2||p.reload)return;if(!p.reserve[g])return note(translate('Sin munición de reserva'));if(p.loaded[g]===caps[g])return note(translate('Cargador lleno'));p.reload=reloadTimes[g];sound('reload')}
 function nearby(){let best=1.94,found=null;for(let b of loot){let d=dist(player,b);if(!b.taken&&d<best&&sight(player,b)){found=b;best=d}}if(!found&&rescue<0&&dist(player,tower)<2.26&&player.z<62.02)found=tower;return found}
 tower.type='tower';
 function use(){
  let a=nearby(),p=player;if(!a)return;
- if(a===tower){if(parts<3)return note('Faltan piezas de la antena');rescue=60;spawnAt=elapsed+.5;sound('radio');note('SOS enviado · Sobrevive 60 s');return}
- if(a.type==='med'){if(p.hp===100)return note('Salud completa');p.hp=min(100,p.hp+45);note('Botiquín utilizado')}
- if(a.type==='ammo'){p.reserve[0]+=24;p.reserve[1]+=8;note('+24 balas · +8 cartuchos')}
- if(a.type==='shotgun'){p.shotgun=true;p.loaded[1]=6;p.reserve[1]+=12;change(1);note('Escopeta equipada')}
- if(a.type==='part'){parts++;note(parts===3?'Antena lista · Ve a la torre':'Pieza recogida · '+parts+' / 3')}
+ if(a===tower){if(parts<3)return note(translate('Faltan piezas de la antena'));rescue=60;spawnAt=elapsed+.5;sound('radio');note(translate('SOS enviado · Sobrevive 60 s'));return}
+ if(a.type==='med'){if(p.hp===100)return note(translate('Salud completa'));p.hp=min(100,p.hp+45);note(translate('Botiquín utilizado'))}
+ if(a.type==='ammo'){p.reserve[0]+=24;p.reserve[1]+=8;note(translate('+24 balas · +8 cartuchos'))}
+ if(a.type==='shotgun'){p.shotgun=true;p.loaded[1]=6;p.reserve[1]+=12;change(1);note(translate('Escopeta equipada'))}
+ if(a.type==='part'){parts++;note(parts===3?translate('Antena lista · Ve a la torre'):translate('Pieza recogida · ')+parts+' / 3')}
  a.taken=true;sound('pickup')
 }
 // Rendering · pickups, rescue and first-person pass
@@ -573,7 +673,7 @@ function unlock(){
  noiseBuffer=audio.createBuffer(1,audio.sampleRate*2,audio.sampleRate);let data=noiseBuffer.getChannelData(0);for(let i=0;i<data.length;i++)data[i]=Math.random()*2-1}
  audio.resume().catch(()=>{});volume()
 }
-function volume(){if(master)master.gain.value=muted?0:+$('volume').value/100;$('vol').value=$('volume').value+'%';$('mute').textContent=muted?'Activar':'Silenciar'}
+function volume(){if(master)master.gain.value=muted?0:+$('volume').value/100;$('vol').value=$('volume').value+'%';$('mute').textContent=muted?translate('Activar'):translate('Silenciar')}
 function stopAudio(){for(let v of voices){try{v.stop()}catch{}}voices.clear();wind=null}
 function tone(freq,to,dur,amp,delay=0,pan=0,type='noise',loop=false){
  if(!audio||!master)return;let t=audio.currentTime+delay,g=audio.createGain(),s,f;
@@ -608,7 +708,7 @@ function clearInput(){
 }
 function release(){lockSerial++;pendingLock=0;confirmed=false;if(document.pointerLockElement===canvas)document.exitPointerLock?.()}
 function setMode(n){clearInput();release();mode=touch?0:n;$('pad').classList.toggle('on',!mode);$('mouse').classList.toggle('on',!!mode)}
-function failedLock(token){if(token!==pendingLock||!token||state!=='play')return;setMode(0);note('Ratón 360° no disponible · Trackpad activo')}
+function failedLock(token){if(token!==pendingLock||!token||state!=='play')return;setMode(0);note(translate('Ratón 360° no disponible · Trackpad activo'))}
 function requestLock(){
  if(touch||!mode||state!=='play')return;
  let token=pendingLock=++lockSerial;
@@ -639,7 +739,7 @@ function keyAction(k){
  case 'KeyR':reload();break;case 'KeyE':use();break;case 'KeyF':player.light=!player.light;sound('empty');break;
  case 'Digit1':case 'Digit2':case 'Digit3':change(+k.slice(-1)-1);break;
  case 'Space':attack();break;
- case 'KeyT':if(!touch){setMode(1-mode);if(mode)requestLock();else note('Trackpad activo')}break;
+ case 'KeyT':if(!touch){setMode(1-mode);if(mode)requestLock();else note(translate('Trackpad activo'))}break;
  case 'KeyP':perf=!perf;$('fps').hidden=!perf;break;
  case 'KeyH':case 'Escape':pauseGame();break
  }}
@@ -668,22 +768,22 @@ for(let k of ['pointerup','pointercancel','lostpointercapture'])document.addEven
 // UI and session transitions
 function guide(){
  document.body.classList.toggle('mobile',touch);document.querySelector('.desktop').hidden=touch;
- $('guide').innerHTML=touch?'Palanca izquierda para moverte. Arrastra a la derecha para mirar. Toca Fuego para atacar y Usar para recoger.':'<b>WASD</b> Mover &nbsp; <b>Shift</b> Correr &nbsp; <b>E</b> Interactuar<br><b>R</b> Recargar &nbsp; <b>F</b> Linterna &nbsp; <b>1 2 3</b> Armas<br><b>↑ ↓ ← →</b> Mirar &nbsp; <b>Espacio</b> Atacar &nbsp; <b>H / Esc</b> Pausa';
- $('hint').textContent=touch?'En práctica puedes explorar sin recibir daño.':'Un dedo para mirar · Clic para disparar · T cámara · P rendimiento'
+ $('guide').innerHTML=touch?translate('Palanca izquierda para moverte. Arrastra a la derecha para mirar. Toca Fuego para atacar y Usar para recoger.'):(language==='es'?'<b>WASD</b> Mover &nbsp; <b>Shift</b> Correr &nbsp; <b>E</b> Interactuar<br><b>R</b> Recargar &nbsp; <b>F</b> Linterna &nbsp; <b>1 2 3</b> Armas<br><b>↑ ↓ ← →</b> Mirar &nbsp; <b>Espacio</b> Atacar &nbsp; <b>H / Esc</b> Pausa':'<b>WASD</b> Move &nbsp; <b>Shift</b> Sprint &nbsp; <b>E</b> Interact<br><b>R</b> Reload &nbsp; <b>F</b> Flashlight &nbsp; <b>1 2 3</b> Weapons<br><b>↑ ↓ ← →</b> Look &nbsp; <b>Space</b> Attack &nbsp; <b>H / Esc</b> Pause');
+ $('hint').textContent=touch?translate('En práctica puedes explorar sin recibir daño.'):translate('Un dedo para mirar · Clic para disparar · T cámara · P rendimiento')
 }
 function note(s){$('notice').textContent=s;$('notice').hidden=false;noticeUntil=performance.now()+2050}
 function write(id,s){let e=$(id);if(e.textContent!==s)e.textContent=s}
 function updateHUD(){
  let p=player,target=tower,d=Infinity;
  for(let a of loot)if(a.type==='part'&&!a.taken&&dist(a,p)<d){d=dist(a,p);target=a}
- write('meta',CONFIG.title+(practice?'  /  PRÁCTICA':''));write('objective',rescue>=0?'Rescate en '+Math.ceil(rescue)+' s':'Piezas '+parts+'/3'+(parts===3?' · Torre':''));
+ write('meta',CONFIG.title+(practice?translate('  /  PRÁCTICA'):''));write('objective',rescue>=0?translate('Rescate en ')+Math.ceil(rescue)+' s':translate('Piezas ')+parts+'/3'+(parts===3?translate(' · Torre'):''));
  let angle=atan2(target.x-p.x,target.z-p.z)-p.yaw;$('direction').style.transform='rotate('+angle+'rad)';$('direction').hidden=rescue>=0;write('distance',rescue>=0?'':Math.round(dist(target,p))+' m');
- let tag=rescue<0&&target!==tower?['Farmacia','Comisaría','Gasolinera','Mercado','Hospital'][target.place]:'';
- if(tag&&!touch&&d<15&&!sight(p,target))tag+=' · Entrada '+(target.place===1?'norte':'sur');
+ let tag=rescue<0&&target!==tower?[translate('Farmacia'),translate('Comisaría'),translate('Gasolinera'),translate('Mercado'),'Hospital'][target.place]:'';
+ if(tag&&!touch&&d<15&&!sight(p,target))tag+=translate(' · Entrada ')+(target.place===1?translate('norte'):translate('sur'));
  write('place',tag);$('place').hidden=!tag;
- write('life',p.hp+'  SALUD');$('hp').style.width=p.hp+'%';$('energy').style.width=p.stamina+'%';
- write('weapon',p.reload?'Recargando…':weapons[p.gun]);write('count',p.gun===2?'∞':p.loaded[p.gun]+' / '+p.reserve[p.gun]);$('hit').hidden=p.hit<=0;
- let a=nearby();$('prompt').hidden=!a;if(a)write('prompt',(touch?'Usar':'E')+' · '+(a===tower&&parts<3?'Revisar antena':prompts[a.type]));
+ write('life',p.hp+translate('  SALUD'));$('hp').style.width=p.hp+'%';$('energy').style.width=p.stamina+'%';
+ write('weapon',p.reload?translate('Recargando…'):translate(weapons[p.gun]));write('count',p.gun===2?'∞':p.loaded[p.gun]+' / '+p.reserve[p.gun]);$('hit').hidden=p.hit<=0;
+ let a=nearby();$('prompt').hidden=!a;if(a)write('prompt',(touch?translate('Usar'):'E')+' · '+(a===tower&&parts<3?translate('Revisar antena'):translate(prompts[a.type])));
  $('veil').style.boxShadow=p.hurt?'inset 0 0 15vw rgba(167,15,3,'+p.hurt*1.8+')':'none'
 }
 let nextTraining=false,dirty=true;
@@ -709,11 +809,11 @@ function menu(s){
  $('exitLab').hidden=s==='start'||window.top!==window||location.protocol==='file:';
 
  state=s;clearInput();release();stopAudio();dirty=true;lastFrame=0;$('menu').hidden=false;$('hud').hidden=$('touch').hidden=$('fps').hidden=$('notice').hidden=true;
- let start=s==='start',paused=s==='pause',ended=!start&&!paused;
+ let start=s==='start',paused=s==='pause',ended=!start&&!paused;locale.hidden=ended;
  $('brand').hidden=!start;$('heading').hidden=start;$('stats').hidden=!ended;$('settings').hidden=$('guide').hidden=$('hint').hidden=ended;$('restart').hidden=!paused;
- $('heading').textContent=paused?'PAUSA':s==='won'?'A SALVO':'CAÍSTE';$('band').textContent=start?'SEÑAL PERDIDA':practice?'PRÁCTICA':CONFIG.title;
- $('brief').textContent=start?'Encuentra 3 piezas de antena, envía un SOS desde la torre y sobrevive 60 segundos.':paused?(rescue>=0?'Sobrevive '+Math.ceil(rescue)+' segundos más.':'Piezas '+parts+' de 3 · '+(parts===3?'Envía el SOS en la torre.':'Sigue la flecha hasta la siguiente pieza.')):s==='won'?'El helicóptero recibió tu señal.':cause+(rescue>=0?' Faltaban '+Math.ceil(rescue)+' s para el rescate.':'');
- $('start').textContent=paused?'SEGUIR':ended?'OTRA VEZ':'JUGAR';$('practice').textContent=!start&&practice?'NORMAL':'PRÁCTICA';
+ $('heading').textContent=paused?translate('PAUSA'):s==='won'?translate('A SALVO'):translate('CAÍSTE');$('band').textContent=start?translate('SEÑAL PERDIDA'):practice?translate('PRÁCTICA'):CONFIG.title;
+ $('brief').textContent=start?translate('Encuentra 3 piezas de antena, envía un SOS desde la torre y sobrevive 60 segundos.'):paused?(rescue>=0?translate('Sobrevive ')+Math.ceil(rescue)+translate(' segundos más.'):translate('Piezas ')+parts+translate(' de 3 · ')+(parts===3?translate('Envía el SOS en la torre.'):translate('Sigue la flecha hasta la siguiente pieza.'))):s==='won'?translate('El helicóptero recibió tu señal.'):cause+(rescue>=0?translate(' Faltaban ')+Math.ceil(rescue)+translate(' s para el rescate.'):'');
+ $('start').textContent=paused?translate('SEGUIR'):ended?translate('OTRA VEZ'):translate('JUGAR');$('practice').textContent=!start&&practice?'NORMAL':translate('PRÁCTICA');
  $('start').disabled=$('practice').disabled=ended;
  cancelConfirm();$('menu').scrollTop=0;guide()
 }
@@ -725,11 +825,11 @@ function pauseGame(){if(state==='play')menu('pause')}
 function finish(win){
  if(state!=='play')return;fxTime=0;resultAt=performance.now()+2000;menu(win?'won':'lost');
  let score=100*kills+50*heads+500*parts+floor(elapsed)+(win?2000:0);
- $('stats').innerHTML=[['Bajas',kills],['Bajas a la cabeza',heads],['Tiempo',floor(elapsed)+' s'],['Piezas',parts+' / 3'],['Salud',player.hp+' / 100'],['Puntos',score]].map(([a,b])=>'<div>'+a+'<b>'+b+'</b></div>').join('');
+ $('stats').innerHTML=[[translate('Bajas'),kills],[translate('Bajas a la cabeza'),heads],[translate('Tiempo'),floor(elapsed)+' s'],[translate('Piezas'),parts+' / 3'],[translate('Salud'),player.hp+' / 100'],[translate('Puntos'),score]].map(([a,b])=>'<div>'+a+'<b>'+b+'</b></div>').join('');
  if(win){ambience();rotorAt=0}
 }
-function confirmGame(t){if(state!=='pause'&&performance.now()<resultAt)return;nextTraining=t;$('normal').hidden=true;$('confirm').hidden=false;$('question').textContent=(state==='pause'?'Se perderá tu progreso. ':'')+'¿Empezar '+(t?'una práctica':'una partida normal')+' desde cero?'}
-function cancelConfirm(){$('normal').hidden=false;$('confirm').hidden=true}
+function confirmGame(t){if(state!=='pause'&&performance.now()<resultAt)return;nextTraining=t;locale.hidden=true;$('normal').hidden=true;$('confirm').hidden=false;$('question').textContent=(state==='pause'?translate('Se perderá tu progreso. '):'')+translate('¿Empezar ')+(t?translate('una práctica'):translate('una partida normal'))+translate(' desde cero?')}
+function cancelConfirm(){locale.hidden=state!=='start'&&state!=='pause';$('normal').hidden=false;$('confirm').hidden=true}
 $('start').onclick=()=>state==='start'?begin(false):state==='pause'?resume():confirmGame(practice);
 $('practice').onclick=()=>state==='start'?begin(true):confirmGame(!practice);$('restart').onclick=()=>confirmGame(practice);$('yes').onclick=()=>begin(nextTraining);$('no').onclick=cancelConfirm;
 $('sense').oninput=()=>{sens=+$('sense').value/100;$('percent').value=$('sense').value+'%'};$('volume').oninput=volume;$('mute').onclick=()=>{muted=!muted;volume()};$('pad').onclick=()=>setMode(0);$('mouse').onclick=()=>setMode(1);
