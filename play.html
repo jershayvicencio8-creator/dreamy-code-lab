@@ -7,7 +7,7 @@
   <title>Play — Dreamy Code Lab</title>
   <link rel="icon" href="assets/mark.svg">
   <link rel="stylesheet" href="assets/site.css">
-  <script src="assets/games.js?v=1.2.1"></script>
+  <script src="assets/games.js?v=1.3.0"></script>
 </head>
 <body class="player">
   <header>
@@ -24,6 +24,7 @@
     } else if (game) {
       document.title = game.title + ' — Dreamy Code Lab';
       document.querySelector('strong').textContent = game.title + ' / ' + game.category;
+      if (game.id === 'dead-district') document.querySelector('small').textContent = 'Press H for controls · T to switch camera';
       if (game.id === 'frostline') document.querySelector('small').textContent = 'Press Esc to pause or resume';
       if (params.get('from') === 'games') document.querySelector('a').href += '#' + game.id;
       const frame = document.createElement('iframe');
@@ -35,3 +36,4 @@
   </script>
 </body>
 </html>
+

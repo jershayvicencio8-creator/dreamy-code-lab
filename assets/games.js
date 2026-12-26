@@ -1,6 +1,11 @@
 // The order here determines the collection and the opening feature.
 const games = [
   {
+    id: 'dead-district', title: 'Dead District', category: '3D Survival Horror', genre: 'First-person survival',
+    description: 'Search a fogbound district for three antenna parts. Send an SOS and survive the final 60 seconds until the helicopter arrives. Spanish UI.',
+    alt: 'A zombie approaches between a corner pharmacy and a yellow school bus beneath a radio tower.'
+  },
+  {
     id: 'frostline', title: 'Frostline', category: '3D Snowboarding', genre: 'Sports / Arcade',
     description: 'Carve through alpine landscapes, launch off ramps and combine aerial tricks across three spectacular mountain courses.',
     alt: 'A snowboarder in a red jacket carving down a snowy mountain at sunrise.'
@@ -29,3 +34,4 @@ const directPlay = navigator.userAgentData?.mobile === true
   || matchMedia('(pointer: coarse) and (hover: none)').matches;
 
 const gamePath = game => `games/${game.id}/index.html`;
+
